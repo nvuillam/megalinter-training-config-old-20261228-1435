@@ -1,0 +1,38 @@
+descriptor_id: HACKATHON
+descriptor_type: other
+lint_all_files: true
+linters:
+  - linter_name: hackathon-todo
+    name: HACKATHON_TODO
+    linter_url: https://github.com/nvuillam/megalinter-training-config
+    linter_speed: 5
+    cli_lint_mode: list_of_files
+    supported_cli_lint_modes:
+      - file
+      - list_of_files
+    # grep exits 0 when it finds a line: the wrapper reverses it (1 = finding, 0 = clean),
+    # and keeps the exit code 2 of grep itself for a real error
+    cli_executable: bash
+    cli_lint_extra_args:
+      - "-c"
+      - 'grep -Hn -- "HACKATHON-TODO" "$@"; rc=$?; [ "$rc" -eq 1 ] && exit 0; [ "$rc" -eq 0 ] && exit 1; exit "$rc"'
+      - "hackathon-todo"
+    cli_version_arg_name: "--version"
+    cli_lint_errors_count: regex_count
+    cli_lint_errors_regex: "^.+?:[0-9]+:.*HACKATHON-TODO"
+    can_output_sarif: true
+    sarif_text_regex: "^(?P<path>.+?):(?P<line>[0-9]+):(?P<message>.*HACKATHON-TODO.*)$"
+    examples:
+      - 'grep -Hn "HACKATHON-TODO" myfile.py'
+    native_install:
+      method: runtime_provided
+      suggest:
+        linux: sudo apt-get install -y bash grep
+        darwin: brew install bash grep
+      platforms:
+        - linux/amd64
+        - linux/arm64
+        - darwin/amd64
+        - darwin/arm64
+      unsupported:
+        windows/amd64: grep and bash are not provided on Windows without a POSIX environment
