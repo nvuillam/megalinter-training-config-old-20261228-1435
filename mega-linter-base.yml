@@ -29,8 +29,3 @@ SARIF_REPORTER: true
 
 # Faster: no linter holds the CI for more than 3 minutes
 LINTER_TIMEOUT_SECONDS: 180
-
-# Plugins, pinned to a commit: a branch URL would let the plugin change without notice.
-# HACKATHON_TODO reports each HACKATHON-TODO line (mega-linter-plugin-hackathon)
-PLUGINS:
-  - https://raw.githubusercontent.com/nvuillam/megalinter-training-config/2709f4fd254175894fbe13e3e0f09546ae33b602/mega-linter-plugin-hackathon/hackathon.megalinter-descriptor.yml

@@ -1,6 +1,0 @@
-PLUGINS:
-  - file://mega-linter-plugin-hackathon/hackathon.megalinter-descriptor.yml
-ENABLE_LINTERS:
-  - HACKATHON_TODO
-SARIF_REPORTER: true
-FLAVOR_SUGGESTIONS: false
