@@ -1,6 +1,6 @@
 descriptor_id: HACKATHON
 descriptor_type: other
-lint_all_files: true
+lint_all_other_linters_files: true
 linters:
   - linter_name: hackathon-todo
     name: HACKATHON_TODO
