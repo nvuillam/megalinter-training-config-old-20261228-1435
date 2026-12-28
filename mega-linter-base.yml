@@ -29,3 +29,9 @@ SARIF_REPORTER: true
 
 # Faster: no linter holds the CI for more than 3 minutes
 LINTER_TIMEOUT_SECONDS: 180
+
+# Plugin reporting each HACKATHON-TODO line, pinned to a commit
+PLUGINS:
+  - https://raw.githubusercontent.com/nvuillam/megalinter-training-config/a787ced5154417fe48dc072dcb446bcb6ae701a2/mega-linter-plugin-hackathon/hackathon.megalinter-descriptor.yml
+# The bad test files of the plugin contain the marker on purpose
+HACKATHON_TODO_FILTER_REGEX_EXCLUDE: "/tests/bad/"
